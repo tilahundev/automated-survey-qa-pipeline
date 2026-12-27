@@ -1,0 +1,10 @@
+pandas
+numpy
+scipy
+sqlalchemy
+pymysql
+cryptography
+python-dotenv
+openpyxl
+matplotlib
+pytest
