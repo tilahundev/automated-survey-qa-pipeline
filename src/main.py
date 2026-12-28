@@ -7,7 +7,7 @@ from sqlalchemy import text
 from config import LOG_FILE, get_engine
 from ingest import load_raw, start_run
 # from report_generator import make_reports    # Chapter 7
-# from validate_qa import validate             # Chapter 5
+from validate_qa import validate             # Chapter 5
 
 log = logging.getLogger("pipeline")
 
@@ -28,7 +28,7 @@ def main():
     run_id = start_run(engine)
     try:
         load_raw(engine, run_id)
-        # problems = validate(engine, run_id)              # Chapter 5
+        problems = validate(engine, run_id)              # Chapter 5
         # results = analyze(engine, run_id)                # Chapter 6
         # make_reports(run_id, results, problems)          # Chapter 7
         set_status(engine, run_id, "COMPLETED")
